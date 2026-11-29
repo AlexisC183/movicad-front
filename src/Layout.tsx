@@ -1,41 +1,23 @@
-import { useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
-import DialogContext from './DialogContext';
-import Dialog from './components/Dialog';
-import { constants } from './shared';
-import logo from '/logo.png';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import VideoBackground from './components/VideoBackground';
 
 const Layout = () => {
-  const [
-    dialogChildren,
-    setDialogChildren
-  ] = useState<React.ReactNode | undefined>(undefined);
+  const isForm = useLocation().pathname.length > 1;
 
   return (
     <>
-      {
-        dialogChildren && (
-          <Dialog
-            classes={ {
-              bottomButton: 'primary-btn',
-              childrenDiv: 'dialog-children',
-              cornerButton: 'secondary-round-btn',
-              dialog: 'dialog'
-            } }
-            styles={ { cornerButtonIcon: { size: constants.FONT_SIZE } } }
-            onDismiss={ () => setDialogChildren(undefined) }
-          >
-            { dialogChildren }
-          </Dialog>
-        )
-      }
-      <div className='no-login-layout' inert={ !!dialogChildren }>
+      <Outlet/>
+      <div className='no-login-layout' inert={ isForm }>
+        <VideoBackground
+          src='/chinamex.mp4'
+          poster='/chinamex.jpeg'
+        />
         <div className='flex'>
           <div className='no-login-top-bar-logo-div'>
             <Link className='flex' to='/'>
               <img
                 className='logo'
-                src={ logo }
+                src='/logo.png'
                 alt='Logo'
               />
             </Link>
@@ -55,9 +37,6 @@ const Layout = () => {
             </Link>
           </div>
         </div>
-        <DialogContext.Provider value={ setDialogChildren }>
-          <Outlet/>
-        </DialogContext.Provider>
         <div className='no-login-bottom-bar'>
           <Link
             className='no-login-bottom-bar-link'
