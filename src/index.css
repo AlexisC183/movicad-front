@@ -54,7 +54,7 @@ body {
 }
 
 .hero-heading {
-  font-size: clamp(1.5em, 3vw, 3em);
+  font-size: clamp(1.5em, 3vw, 4em);
   margin: var(--padding);
 }
 
@@ -64,14 +64,21 @@ body {
 }
 
 .home {
-  min-height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
+.home-top-bar-link {
+  color: black;
+  display: flex;
+  padding: 0px 10px;
+  text-decoration: none;
+}
+
 .logo {
-  max-height: calc(20px + 1em);
+  height: clamp(2.25em, 3vw, 3em);
 }
 
 .no-login-bottom-bar {
@@ -92,10 +99,16 @@ body {
   padding: var(--padding);
 }
 
-.no-login-top-bar-link {
-  color: black;
+.no-login-layout {
   display: flex;
-  padding: 10px;
+  flex-direction: column;
+  width: 100%;
+}
+
+.no-login-layout-top-bar-link {
+  color: white;
+  display: flex;
+  padding: 0px 10px;
   text-decoration: none;
 }
 
@@ -105,10 +118,16 @@ body {
   justify-content: flex-end;
 }
 
+.no-login-top-bar-text {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
 .no-login-top-bar-logo-div {
   align-items: center;
   display: flex;
-  padding: 0px var(--padding);
+  padding: 0px 10px;
 }
 
 .primary-btn {

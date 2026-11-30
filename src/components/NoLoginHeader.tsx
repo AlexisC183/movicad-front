@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom';
 
-const NoLoginHeader = () => {
+const NoLoginHeader = ({ homeStyle }: { homeStyle?: boolean }) => {
+  const linkClass = homeStyle
+    ?
+      'home-top-bar-link'
+    :
+      'no-login-layout-top-bar-link';
+
   return (
     <div className='flex'>
       <div className='no-login-top-bar-logo-div'>
@@ -13,8 +19,12 @@ const NoLoginHeader = () => {
         </Link>
       </div>
       <div className='no-login-top-bar-controls'>
-        <Link className='no-login-top-bar-link' to='inicio-sesion'>Acceder</Link>
-        <Link className='no-login-top-bar-link' to='registro'>Unirse</Link>
+        <Link className={ linkClass } to='inicio-sesion'>
+          <span className='no-login-top-bar-text'>Acceder</span>
+        </Link>
+        <Link className={ linkClass } to='registro'>
+          <span className='no-login-top-bar-text'>Unirse</span>
+        </Link>
       </div>
     </div>
   );
