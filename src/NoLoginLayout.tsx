@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import DialogContext from './DialogContext';
-import Dialog from './components/Dialog';
+import DefaultDialog from './components/DefaultDialog';
 import NoLoginHeader from './components/NoLoginHeader';
-import { consts } from './shared';
 
 const NoLoginLayout = () => {
   const [
@@ -15,18 +14,9 @@ const NoLoginLayout = () => {
     <>
       {
         dialogChildren && (
-          <Dialog
-            classes={ {
-              bottomButton: 'primary-btn',
-              childrenDiv: 'dialog-children',
-              cornerButton: 'secondary-round-btn',
-              dialog: 'dialog'
-            } }
-            styles={ { cornerButtonIcon: { size: consts.FONT_SIZE } } }
-            onDismiss={ () => setDialogChildren(undefined) }
-          >
+          <DefaultDialog onDismiss={ () => setDialogChildren(undefined) }>
             { dialogChildren }
-          </Dialog>
+          </DefaultDialog>
         )
       }
       <div className='no-login-layout' inert={ !!dialogChildren }>

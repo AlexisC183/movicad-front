@@ -1,17 +1,10 @@
-import type { IdRolePair, ResJso } from '../types';
+import type { ResJso } from '../types';
 import { useState, useContext } from 'react';
-// import { Navigate, useNavigate } from 'react-router-dom';
-import { cases } from 'cases-conds';
+import { Navigate, useNavigate } from 'react-router-dom';
+import SessionLoader from '../components/SessionLoader';
 import VSeparator from '../components/VSeparator';
 import DialogContext from '../DialogContext';
-import { consts, useFetch, value } from '../shared';
-
-const SessionStatus = {
-  LOADING: {},
-  LOGGED_IN: {},
-  LOGGED_OUT: {},
-  UNKNOWN: {}
-};
+import { consts, value } from '../shared';
 
 const LoginForm = () => {
   const [ formValues, setFormValues ] = useState({
@@ -19,7 +12,7 @@ const LoginForm = () => {
     password: ''
   });
 
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
   const showDialog = value(useContext(DialogContext));
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -34,9 +27,7 @@ const LoginForm = () => {
       .then(jso => {
         switch (jso.status) {
           case 'ok':
-            //navigate('/topic/home');
-            // TODO
-            showDialog('ok');
+            navigate('/app');
             break;
           case 'err':
             showDialog(jso.message);
@@ -48,7 +39,7 @@ const LoginForm = () => {
 
   return (
     <form
-      className='no-login-form'
+      className='default-content'
       onSubmit={ handleSubmit }
     >
       <div className='centerer'>
@@ -94,31 +85,11 @@ const LoginForm = () => {
   );
 };
 
-const Login = () => {
-  const [ sessionStatus, setSessionStatus ] = useState(SessionStatus.LOADING);
-  const api = consts.REMOTE + '/api/sessions/verify-session';
-
-  useFetch<ResJso<{ idRolePair: IdRolePair | null }>>(api)
-    .then(jso => {
-      if (jso.status !== 'ok') {
-        return;
-      }
-
-      setSessionStatus(
-        jso.data.idRolePair
-        ?
-          SessionStatus.LOGGED_IN
-        :
-          SessionStatus.LOGGED_OUT
-      );
-    })
-    .catch(() => setSessionStatus(SessionStatus.UNKNOWN));
-
-  return cases(sessionStatus)
-    .when(SessionStatus.LOADING, <span>Cargando...</span>)
-    // .when(SessionStatus.LOGGED_IN, <Navigate to='/topic/home'/>)
-    .when(SessionStatus.LOGGED_IN, <span>logged in</span>) // TODO
-    .otherwise(<LoginForm/>);
-};
+const Login = () =>
+  <SessionLoader
+    onLoggedIn={ <Navigate to='/app'/> }
+    onLoggedOut={ <LoginForm/> }
+    onUnknown={ <LoginForm/> }
+  />
 
 export default Login;

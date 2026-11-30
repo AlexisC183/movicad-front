@@ -1,12 +1,13 @@
-import type { IdRolePair, ResJso } from '../types';
+import type { ResJso } from '../types';
 import { useState, useContext } from 'react';
-// import { Navigate, useNavigate } from 'react-router-dom';
-import { cases, conds } from 'cases-conds';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { conds } from 'cases-conds';
 import { QuestionMarkIcon } from '@phosphor-icons/react';
 import HSeparator from '../components/HSeparator';
+import SessionLoader from '../components/SessionLoader';
 import VSeparator from '../components/VSeparator';
 import DialogContext from '../DialogContext';
-import { consts, useFetch, value } from '../shared';
+import { consts, value } from '../shared';
 
 type BlurValidation = { success: true } | { success: false, message: string };
 
@@ -14,13 +15,6 @@ type BlurValidations = {
   id: BlurValidation,
   password: BlurValidation,
   password1: BlurValidation
-};
-
-const SessionStatus = {
-  LOADING: {},
-  LOGGED_IN: {},
-  LOGGED_OUT: {},
-  UNKNOWN: {}
 };
 
 const validators = {
@@ -78,7 +72,7 @@ const RegistrationForm = () => {
     password1: { success: true }
   }); // Defaulting to non-warning messages
 
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
   const showDialog = value(useContext(DialogContext));
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -111,9 +105,7 @@ const RegistrationForm = () => {
       .then(jso => {
         switch (jso.status) {
           case 'ok':
-            //navigate('/topic/home');
-            // TODO
-            showDialog('ok');
+            navigate('/app');
             break;
           case 'err':
             showDialog(jso.message);
@@ -125,7 +117,7 @@ const RegistrationForm = () => {
 
   return (
     <form
-      className='no-login-form'
+      className='default-content'
       onSubmit={ handleSubmit }
     >
       <div className='centerer'>
@@ -283,31 +275,11 @@ const RegistrationForm = () => {
   );
 };
 
-const Registration = () => {
-  const [ sessionStatus, setSessionStatus ] = useState(SessionStatus.LOADING);
-  const api = consts.REMOTE + '/api/sessions/verify-session';
-
-  useFetch<ResJso<{ idRolePair: IdRolePair | null }>>(api)
-    .then(jso => {
-      if (jso.status !== 'ok') {
-        return;
-      }
-
-      setSessionStatus(
-        jso.data.idRolePair
-        ?
-          SessionStatus.LOGGED_IN
-        :
-          SessionStatus.LOGGED_OUT
-      );
-    })
-    .catch(() => setSessionStatus(SessionStatus.UNKNOWN));
-
-  return cases(sessionStatus)
-    .when(SessionStatus.LOADING, <span>Cargando...</span>)
-    // .when(SessionStatus.LOGGED_IN, <Navigate to='/topic/home'/>)
-    .when(SessionStatus.LOGGED_IN, <span>logged in</span>) // TODO
-    .otherwise(<RegistrationForm/>);
-};
+const Registration = () =>
+  <SessionLoader
+    onLoggedIn={ <Navigate to='/app'/> }
+    onLoggedOut={ <RegistrationForm/> }
+    onUnknown={ <RegistrationForm/> }
+  />
 
 export default Registration;

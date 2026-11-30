@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 
 const consts = {
-    FONT_SIZE: 16,
-    REMOTE: 'http://localhost:5000', // Dev.
-    // REMOTE: '', // Prod.
-    NETWORK_ERR: 'No se pudo alcanzar al servidor'
+  FONT_SIZE: 16,
+  // REMOTE: 'http://localhost:5000', // Dev.
+  REMOTE: '', // Prod.
+  NETWORK_ERR: 'No se pudo alcanzar al servidor'
 };
 
 const useFetch = <R>(url: string, opts?: RequestInit) => ({
@@ -28,7 +28,7 @@ const value = <T>(nullable: T | null | undefined): T => {
 };
 
 export {
-    consts,
-    useFetch,
-    value
+  consts,
+  useFetch,
+  value
 }

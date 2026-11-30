@@ -17,9 +17,28 @@ body {
   background: var(--primary);
 }
 
+.app {
+  background: var(--supplementary);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: var(--padding);
+}
+
+.bold {
+  font-weight: bold;
+}
+
 .centerer {
   display: flex;
   justify-content: center;
+}
+
+.default-content {
+  background: var(--supplementary);
+  display: flex;
+  flex-direction: column;
+  padding: var(--padding);
 }
 
 .dialog {
@@ -63,6 +82,18 @@ body {
   margin: var(--padding);
 }
 
+.hero-link {
+  border-color: black;
+  border-radius: var(--radius);
+  border-style: solid;
+  border-width: var(--thickness);
+  color: black;
+  display: flex;
+  margin: var(--padding);
+  padding: var(--padding);
+  text-decoration: none;
+}
+
 .home {
   height: 100dvh;
   overflow: hidden;
@@ -90,13 +121,6 @@ body {
 
 .no-login-bottom-bar-link {
   color: white;
-}
-
-.no-login-form {
-  background: var(--supplementary);
-  display: flex;
-  flex-direction: column;
-  padding: var(--padding);
 }
 
 .no-login-layout {
@@ -154,6 +178,18 @@ body {
 
 .radio-label {
   display: flex;
+  padding: var(--padding);
+}
+
+.secondary-btn {
+  background: white;
+  border-color: black;
+  border-radius: var(--radius);
+  border-style: solid;
+  border-width: var(--thickness);
+  cursor: pointer;
+  display: flex;
+  font-size: 1em;
   padding: var(--padding);
 }
 

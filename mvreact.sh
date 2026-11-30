@@ -1,9 +1,9 @@
 # This script assumes a React + Vite project with default settings.
 
-react_dir=. # FIXME
+react_dir=.
 
 # Directory where to place the production React files.
-new_dir=../Movicad0/dist/ # FIXME
+new_dir=../Movicad0/dist/
 
 cd $react_dir
 npm run build
