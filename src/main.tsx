@@ -1,9 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
-import Layout from './Layout';
-import Login from './Login';
-import Registration from './Registration';
+import Home from '.';
 
 import './index.css';
 
@@ -12,17 +10,8 @@ createRoot(document.getElementById('root')!).render(
     <Routes>
       <Route
         path='/'
-        element={ <Layout/> }
-      >
-        <Route
-          path='login'
-          element={ <Login/> }
-        />
-        <Route
-          path='registration'
-          element={ <Registration/> }
-        />
-      </Route>
+        element={ <Home/> }
+      />
     </Routes>
   </BrowserRouter>
 );

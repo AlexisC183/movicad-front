@@ -8,19 +8,20 @@ export default function VideoBackground({
   poster
 }: VideoBackgroundProps) {
   return (
-    <div className="video-background">
+    <div className='video-background'>
       <video
-        className="background-video"
+        className='background-video'
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload='metadata'
         poster={poster}
       >
-        <source src={src} type="video/mp4" />
+        <source src={src} type='video/mp4'/>
       </video>
-      <div className="video-overlay" />
+
+      <div className='video-overlay'/>
     </div>
   );
 }
