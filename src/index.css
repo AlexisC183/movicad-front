@@ -229,6 +229,8 @@ body {
 
 .text-field:focus {
   border: black var(--thickness) solid;
+  outline: black 2px solid;
+  outline-offset: -1px;
 }
 
 .text-field-grown {
@@ -245,6 +247,8 @@ body {
 
 .text-field-grown:focus {
   border: black var(--thickness) solid;
+  outline: black 2px solid;
+  outline-offset: -1px;
 }
 
 .ul {
