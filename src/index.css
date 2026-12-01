@@ -1,6 +1,7 @@
 :root {
   --padding: 5px;
   --primary: #de0202;
+  --primary-hover: #e11c1c;
   --radius: 6px;
   --supplementary: #faf4e8;
   --thickness: 1px;
@@ -11,6 +12,11 @@
   font-family: sans-serif;
   margin: 0;
   padding: 0;
+}
+
+*::selection {
+  background: gray;
+  color: white;
 }
 
 body {
@@ -43,6 +49,7 @@ body {
 
 .dialog {
   background: var(--supplementary);
+  border-radius: var(--radius);
   padding: var(--padding);
 }
 
@@ -91,7 +98,10 @@ body {
   display: flex;
   margin: var(--padding);
   padding: var(--padding);
+  position: relative;
   text-decoration: none;
+  top: 0px;
+  transition: top 0.1s;
 }
 
 .home {
@@ -116,6 +126,7 @@ body {
   align-items: flex-start;
   display: flex;
   flex-direction: column;
+  line-height: 1.5;
   padding: var(--padding);
 }
 
@@ -182,11 +193,12 @@ body {
 }
 
 .secondary-btn {
-  background: white;
-  border-color: black;
+  background: none;
+  border-color: var(--primary);
   border-radius: var(--radius);
   border-style: solid;
   border-width: var(--thickness);
+  color: var(--primary);
   cursor: pointer;
   display: flex;
   font-size: 1em;
@@ -194,11 +206,12 @@ body {
 }
 
 .secondary-round-btn {
-  background: white;
-  border-color: black;
+  background: none;
+  border-color: var(--primary);
   border-radius: 100%;
   border-style: solid;
   border-width: var(--thickness);
+  color: var(--primary);
   cursor: pointer;
   display: flex;
   padding: var(--padding);
@@ -261,4 +274,25 @@ body {
   position: absolute;
   inset: 0;
   background: rgba(255, 255, 255, 0.35);
+}
+
+@media (hover: hover) {
+  .hero-link:hover {
+    top: 2px;
+  }
+
+  .primary-btn:not(:disabled):hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  .secondary-btn:not(:disabled):hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  .secondary-round-btn:not(:disabled):hover {
+    background: var(--primary);
+    color: white;
+  }
 }
