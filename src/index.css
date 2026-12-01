@@ -115,6 +115,7 @@ body {
   color: black;
   display: flex;
   padding: 0px 10px;
+  position: relative;
   text-decoration: none;
 }
 
@@ -283,6 +284,25 @@ body {
 @media (hover: hover) {
   .hero-link:hover {
     top: 2px;
+  }
+
+  .home-top-bar-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      ellipse 50% 50% at 50% 50%,
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    background-repeat: no-repeat;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.25s;
+  }
+
+  .home-top-bar-link:hover::before {
+    opacity: 1;
   }
 
   .primary-btn:not(:disabled):hover {

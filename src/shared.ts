@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 
 const consts = {
   FONT_SIZE: 16,
-  // REMOTE: 'http://localhost:5000', // Dev.
-  REMOTE: '', // Prod.
+  REMOTE: 'http://localhost:5000', // Dev.
+  // REMOTE: '', // Prod.
   NETWORK_ERR: 'No se pudo alcanzar al servidor'
 };
 
