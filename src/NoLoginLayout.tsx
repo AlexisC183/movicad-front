@@ -19,7 +19,7 @@ const NoLoginLayout = () => {
           </DefaultDialog>
         )
       }
-      <div className='no-login-layout' inert={ !!dialogChildren }>
+      <div className='stack-layout' inert={ !!dialogChildren }>
         <NoLoginHeader/>
         <DialogContext.Provider value={ setDialogChildren }>
           <Outlet/>

@@ -20,10 +20,10 @@ const NoLoginHeader = ({ homeStyle }: { homeStyle?: boolean }) => {
       </div>
       <div className='no-login-top-bar-controls'>
         <Link className={ linkClass } to='inicio-sesion'>
-          <span className='no-login-top-bar-text'>Acceder</span>
+          <span className='centerer'>Acceder</span>
         </Link>
         <Link className={ linkClass } to='registro'>
-          <span className='no-login-top-bar-text'>Unirse</span>
+          <span className='centerer'>Unirse</span>
         </Link>
       </div>
     </div>

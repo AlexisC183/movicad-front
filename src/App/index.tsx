@@ -39,7 +39,7 @@ const App = () => {
       <div className='app' inert={ !!dialogChildren }>
         <h1>¡Enhorabuena! ☑️</h1>
         <Line/>
-        <div className='centerer'>
+        <div className='inline-centerer'>
           <button
             className='secondary-btn'
             type='button'

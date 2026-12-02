@@ -120,7 +120,7 @@ const RegistrationForm = () => {
       className='default-content'
       onSubmit={ handleSubmit }
     >
-      <div className='centerer'>
+      <div className='inline-centerer'>
         <span className='bold'>Unirse</span>
       </div>
       <VSeparator/>
@@ -268,7 +268,7 @@ const RegistrationForm = () => {
         </label>
       </div>
       <VSeparator/>
-      <div className='centerer'>
+      <div className='inline-centerer'>
         <button className='primary-btn'>Unirse</button>
       </div>
     </form>

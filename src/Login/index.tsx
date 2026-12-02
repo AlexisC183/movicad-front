@@ -42,7 +42,7 @@ const LoginForm = () => {
       className='default-content'
       onSubmit={ handleSubmit }
     >
-      <div className='centerer'>
+      <div className='inline-centerer'>
         <span className='bold'>Acceder</span>
       </div>
       <VSeparator/>
@@ -73,7 +73,7 @@ const LoginForm = () => {
         }) }
       />
       <VSeparator/>
-      <div className='centerer'>
+      <div className='inline-centerer'>
         <button
           className='primary-btn'
           disabled={ formValues.id === '' || formValues.password === '' }
