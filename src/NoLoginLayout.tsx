@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import DialogContext from './DialogContext';
 import DefaultDialog from './components/DefaultDialog';
 import NoLoginHeader from './components/NoLoginHeader';
+import Footer from './components/Footer';
 
 const NoLoginLayout = () => {
   const [
@@ -24,26 +25,7 @@ const NoLoginLayout = () => {
         <DialogContext.Provider value={ setDialogChildren }>
           <Outlet/>
         </DialogContext.Provider>
-        <div className='no-login-bottom-bar'>
-          <Link
-            className='no-login-bottom-bar-link'
-            to='guia'
-          >
-            Guía de uso
-          </Link>
-          <Link
-            className='no-login-bottom-bar-link'
-            to='privacidad'
-          >
-            Aviso de privacidad
-          </Link>
-          <Link
-            className='no-login-bottom-bar-link'
-            to='notificar-problema'
-          >
-            Notificar problema
-          </Link>
-        </div>
+        <Footer/>
       </div>
     </>
   );
