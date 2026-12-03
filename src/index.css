@@ -126,7 +126,7 @@ body {
 }
 
 .home {
-  height: 100dvh;
+  height: 100svh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -311,11 +311,11 @@ body {
 
 @media (hover: hover) {
   .flip-face:hover {
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: var(--supplementary-hover);
   }
 
   .flip-face--back:hover {
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: var(--supplementary-hover);
   }
 
   .hero-link:hover {
@@ -397,13 +397,13 @@ body {
   transition: background-color 0.25s;
   border-radius: var(--radius);
   padding: var(--padding);
-  background-color: rgba(0, 0, 0, 0);
+  background-color: var(--supplementary);
 }
 
 .flip-face--back {
   transition: background-color 0.25s;
   transform: rotateY(180deg);
-  background-color: rgba(0, 0, 0, 0);
+  background-color: var(--supplementary);
 }
 
 @media (prefers-reduced-motion: reduce) {
