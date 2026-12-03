@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import NoLoginHeader from './components/NoLoginHeader';
 import VideoBackground from './components/VideoBackground';
+import VSeparator from './components/VSeparator';
+import { ChatCircleDotsIcon, CheckCircleIcon, FoldersIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
 
 interface InfoCardButtonProps {
@@ -31,17 +33,14 @@ function InfoCardButton({
       >
         {/* Front Face */}
         <div className="flip-face" aria-hidden={isFlipped}>
-    
-            <h3>{title}</h3>
-            { frontChild }
-        
+          { frontChild }
+          <VSeparator/>
+          <span>{title}</span>
         </div>
 
         {/* Back Face */}
         <div className="flip-face flip-face--back" aria-hidden={!isFlipped}>
-    
-            { detail }
-   
+          { detail }
         </div>
       </button>
     </div>
@@ -59,16 +58,52 @@ const Home = () => {
       <NoLoginHeader homeStyle/>
       <div className='hero-content'>
         <h1 className='hero-heading'>Movilidad que no conoce fronteras, solo países</h1>
-        <h2 className='hero-heading-2'>学生与高校汇聚一处</h2>
+        <span className='hero-text'>Estudiantes y universidades en un solo lugar</span>
         <Link className='hero-link' to='registro'>Comenzar</Link>
       </div>
     </div>
-    <div>
-      <InfoCardButton
-        title='The title'
-        frontChild='The child'
-        detail='The detail'
-      />
+    <div className='home-section'>
+      <h3>Características</h3>
+      <VSeparator size={ 25 }/>
+      <div className='cards-div'>
+        <InfoCardButton
+          title='Universidades'
+          frontChild={
+            <img
+              className='card-img'
+              src='/university.jpeg'
+              alt='Universidades'
+            />
+          }
+          detail='Perfiles que todos pueden visitar'
+        />
+        <InfoCardButton
+          title='Convocatorias'
+          frontChild={
+            <img
+              className='card-img'
+              src='/students.jpeg'
+              alt='Convocatorias'
+            />
+          }
+          detail='Búsqueda por múltiples criterios'
+        />
+        <InfoCardButton
+          title='Materiales'
+          frontChild={ <FoldersIcon size={ 150 } weight='thin'/> }
+          detail='Foros y archivos oficiales'
+        />
+        <InfoCardButton
+          title='Mensajes'
+          frontChild={ <ChatCircleDotsIcon size={ 150 } weight='thin'/> }
+          detail='Comunicación fluida personal y en grupo'
+        />
+        <InfoCardButton
+          title='Validaciones'
+          frontChild={ <CheckCircleIcon size={ 150 } weight='thin'/> }
+          detail='Escaneo inteligente de contenido antes de tomar la siguiente decisión'
+        />
+      </div>
     </div>
     </>
   );
